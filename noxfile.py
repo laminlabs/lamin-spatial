@@ -24,8 +24,12 @@ def build(session):
     run(session, f"uv pip install {SYSTEM} .[dev,use_case]")
     # vitessce requires zarr<3, and therefore upper limits spatialdata<0.5.0
     run(session, f"uv pip install {SYSTEM} spatialdata<=0.5.0")
-    login_testuser1(session)
+    run(session, "lamin login")
     run(session, "pytest -s tests")
+
+
+@nox.session
+def docs(session):
     build_docs(session, strict=True)
     run(session, "lamin disconnect")
     upload_docs_artifact()
