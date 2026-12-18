@@ -1,6 +1,13 @@
 import nox
 from laminci import convert_executable_md_files, upload_docs_artifact
-from laminci.nox import SYSTEM, build_docs, install_lamindb, run, run_pre_commit, login_testuser1
+from laminci.nox import (
+    SYSTEM,
+    build_docs,
+    install_lamindb,
+    login_testuser1,
+    run,
+    run_pre_commit,
+)
 
 nox.options.default_venv_backend = "none"
 
