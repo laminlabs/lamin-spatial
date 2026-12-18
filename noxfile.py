@@ -1,13 +1,6 @@
 import nox
 from laminci import convert_executable_md_files, upload_docs_artifact
-from laminci.nox import (
-    SYSTEM,
-    build_docs,
-    install_lamindb,
-    login_testuser1,
-    run,
-    run_pre_commit,
-)
+from laminci.nox import SYSTEM, build_docs, install_lamindb, run, run_pre_commit
 
 nox.options.default_venv_backend = "none"
 
@@ -24,7 +17,6 @@ def build(session):
     run(session, f"uv pip install {SYSTEM} .[dev,use_case]")
     # vitessce requires zarr<3, and therefore upper limits spatialdata<0.5.0
     run(session, f"uv pip install {SYSTEM} spatialdata<=0.5.0")
-    login_testuser1(session)
     run(session, "pytest -s tests")
     build_docs(session, strict=True)
-    upload_docs_artifact(aws=True)
+    upload_docs_artifact()
